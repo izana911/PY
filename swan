@@ -1,0 +1,562 @@
+MODULE 1 – PYTHON FUNDAMENTALS & CONTROL STRUCTURES
+
+1. Perform arithmetic, relational and logical operations on two numbers
+
+a = int(input())
+b = int(input())
+print("Addition:", a + b)
+print("Subtraction:", a - b)
+print("Multiplication:", a * b)
+if b != 0:
+ print("Division:", a / b)
+ print("Remainder:", a % b)
+else:
+ print("Division not possible")
+print("a > b:", a > b)
+print("a == b:", a == b)
+print("Both positive:", a > 0 and b > 0)
+print("At least one positive:", a > 0 or b > 0)
+print("Not a positive number:", not (a > 0))
+
+
+2. Check whether a number is Armstrong, palindrome or prime using functions
+
+def is_armstrong(n):
+ digits = str(n)
+ return n == sum(int(d) ** len(digits) for d in digits)
+def is_palindrome(n):
+ return str(n) == str(n)[::-1]
+def is_prime(n):
+ if n < 2:
+ return False
+ for i in range(2, int(n ** 0.5) + 1):
+ if n % i == 0:
+ return False
+ return True
+n = int(input())
+print("Armstrong" if is_armstrong(n) else "Not Armstrong")
+print("Palindrome" if is_palindrome(n) else "Not Palindrome")
+print("Prime" if is_prime(n) else "Not Prime")
+
+
+3. Menu-driven calculator using if-elif-else and loop
+
+while True:
+ print("1.Add 2.Subtract 3.Multiply 4.Divide 5.Exit")
+ choice = int(input())
+ if choice == 5:
+ break
+ a = float(input())
+ b = float(input())
+ if choice == 1:
+ print(a + b)
+ elif choice == 2:
+ print(a - b)
+ elif choice == 3:
+ print(a * b)
+ elif choice == 4:
+ if b != 0:
+ print(a / b)
+ else:
+ print("Cannot divide by zero")
+ else:
+ print("Invalid choice")
+
+
+4. Generate Fibonacci series up to N terms using loops
+
+n = int(input())
+a, b = 0, 1
+for i in range(n):
+ print(a, end=" ")
+ a, b = b, a + b
+
+
+5. Print pyramid and diamond patterns using nested loops
+
+n = int(input())
+# Pyramid
+for i in range(1, n + 1):
+ print(" " * (n - i) + "* " * i)
+# Diamond
+for i in range(1, n + 1):
+ print(" " * (n - i) + "* " * (2 * i - 1))
+for i in range(n - 1, 0, -1):
+ print(" " * (n - i) + "* " * (2 * i - 1))
+
+
+6. Number guessing game
+
+import random
+secret = random.randint(1, 10)
+while True:
+ guess = int(input("Guess a number (1-10): "))
+ if guess == secret:
+ print("Correct!")
+ break
+ elif guess < secret:
+ print("Too low")
+ else:
+ print("Too high")
+
+
+7. Convert Celsius to Fahrenheit
+
+c = float(input())
+f = (c * 9 / 5) + 32
+print("Fahrenheit:", f)
+
+
+8. Find GCD and LCM of two numbers
+import math
+
+a = int(input())
+b = int(input())
+gcd = math.gcd(a, b)
+lcm = 0 if a == 0 or b == 0 else abs(a * b) // gcd
+print("GCD:", gcd)
+print("LCM:", lcm)
+
+
+9. Demonstrate local and global variable scope
+
+x = 10 # global variable
+def show():
+ y = 5 # local variable
+ print("Local:", y)
+ print("Global:", x)
+show()
+print("Global outside function:", x)
+
+
+10. Calculate simple interest
+
+p = float(input())
+r = float(input())
+t = float(input())
+si = (p * r * t) / 100
+print("Simple Interest:", si)
+
+
+
+MODULE 2 – STRINGS, LISTS, TUPLES, SETS & DICTIONARIES
+
+1. Count vowels and consonants in a string
+
+s = input().lower()
+vowels = consonants = 0
+for ch in s:
+ if ch.isalpha():
+ if ch in "aeiou":
+ vowels += 1
+ else:
+ consonants += 1
+print("Vowels:", vowels)
+print("Consonants:", consonants)
+
+
+2. Check whether a string is palindrome
+
+s = input()
+if s == s[::-1]:
+ print("Palindrome")
+else:
+ print("Not Palindrome")
+
+
+3. Create a list of 10 numbers and print largest and smallest
+
+numbers = []
+for i in range(10):
+ numbers.append(int(input()))
+print("Largest:", max(numbers))
+print("Smallest:", min(numbers))
+
+
+4. Count even and odd numbers in a list
+
+numbers = list(map(int, input().split()))
+even = odd = 0
+for n in numbers:
+ if n % 2 == 0:
+ even += 1
+ else:
+ odd += 1
+print("Even:", even)
+print("Odd:", odd)
+
+
+5. Find an element at a specific index in a tuple
+
+items = tuple(input().split())
+index = int(input())
+if 0 <= index < len(items):
+ print(items[index])
+else:
+ print("Invalid index")
+
+
+6. Find maximum and minimum value in a tuple
+
+values = tuple(map(int, input().split()))
+print("Maximum:", max(values))
+print("Minimum:", min(values))
+
+
+7. Perform set union, intersection and difference
+
+a = set(map(int, input().split()))
+b = set(map(int, input().split()))
+print("Union:", a | b)
+print("Intersection:", a & b)
+print("Difference:", a - b)
+
+
+8. Create a set and print unique elements only
+
+values = list(map(int, input().split()))
+unique = set(values)
+print("Unique elements:", sorted(unique))
+
+
+9. Count frequency of elements using dictionary
+
+items = input().split()
+frequency = {}
+for item in items:
+ frequency[item] = frequency.get(item, 0) + 1
+print(frequency)
+
+
+10. Merge two dictionaries and update values
+
+d1 = {"a": 10, "b": 20}
+d2 = {"b": 30, "c": 40}
+d1.update(d2)
+print(d1)
+
+
+MODULE 3 – FUNCTIONS & RECURSION
+
+
+1. Write a function to calculate square and cube
+
+def square_cube(n):
+ return n ** 2, n ** 3
+n = int(input())
+sq, cube = square_cube(n)
+print("Square:", sq)
+print("Cube:", cube)
+
+
+2. Function that returns the largest among three numbers
+
+def largest(a, b, c):
+ return max(a, b, c)
+a = int(input())
+b = int(input())
+c = int(input())
+print(largest(a, b, c))
+
+
+3. Append an element to a list using a function
+
+def add_item(my_list, item):
+ my_list.append(item)
+values = [1, 2, 3]
+x = int(input())
+add_item(values, x)
+print(values)
+
+
+4. Add two numbers using positional arguments
+
+def add(a, b):
+ return a + b
+x = int(input())
+y = int(input())
+print(add(x, y))
+
+
+5. Simple interest function with default rate
+
+def simple_interest(p, t, r=5):
+ return (p * t * r) / 100
+p = float(input())
+t = float(input())
+print(simple_interest(p, t))
+
+
+6. Function accepts any number of values and returns their sum
+
+def total(*numbers):
+ return sum(numbers)
+values = list(map(int, input().split()))
+print(total(*values))
+
+
+7. Function returns quotient and remainder
+
+def divide(a, b):
+ return a // b, a % b
+a = int(input())
+b = int(input())
+if b != 0:
+ q, r = divide(a, b)
+ print("Quotient:", q)
+ print("Remainder:", r)
+else:
+ print("Division by zero is not possible")
+
+
+8. Recursive function to find factorial
+
+def factorial(n):
+ if n <= 1:
+ return 1
+ return n * factorial(n - 1)
+n = int(input())
+print(factorial(n))
+
+
+9. Recursive function to generate Fibonacci series up to n terms
+
+def fib(n):
+ if n <= 1:
+ return n
+ return fib(n - 1) + fib(n - 2)
+n = int(input())
+for i in range(n):
+ print(fib(i), end=" ")
+
+
+10. Recursive function to calculate sum of digits
+
+def digit_sum(n):
+ if n == 0:
+ return 0
+ return n % 10 + digit_sum(n // 10)
+n = abs(int(input()))
+print(digit_sum(n))
+
+
+
+MODULE 4 – NUMPY & PANDAS
+
+
+1. Create and manipulate NumPy arrays: addition, multiplication, transpose
+
+import numpy as np
+
+a = np.array([[1, 2], [3, 4]])
+b = np.array([[5, 6], [7, 8]])
+print("Addition:")
+print(a + b)
+print("Multiplication:")
+print(a * b)
+print("Transpose:")
+print(a.T)
+
+2. Compute mean, median and standard deviation using NumPy
+
+import numpy as np
+
+data = np.array([10, 20, 30, 40, 50])
+print("Mean:", np.mean(data))
+print("Median:", np.median(data))
+print("Standard deviation:", np.std(data))
+
+3. Create a Pandas DataFrame from CSV and display summary statistics
+
+import pandas as pd
+
+df = pd.read_csv("data.csv")
+print(df)
+print(df.describe())
+
+
+4. Perform data cleaning by handling missing values using Pandas
+
+import pandas as pd
+
+df = pd.read_csv("data.csv")
+df = df.dropna() # remove rows with missing values
+print(df)
+
+5. Filter dataset rows based on a condition, such as marks > 75
+
+import pandas as pd
+
+df = pd.read_csv("data.csv")
+result = df[df["marks"] > 75]
+print(result)
+
+
+6. Merge two datasets using Pandas
+
+import pandas as pd
+
+df1 = pd.read_csv("students.csv")
+df2 = pd.read_csv("marks.csv")
+merged = pd.merge(df1, df2, on="roll_no")
+print(merged)
+
+
+7. Visualize basic data trends using Pandas built-in plotting
+
+import pandas as pd
+
+import matplotlib.pyplot as plt
+df = pd.read_csv("data.csv")
+df.plot(x="month", y="sales", kind="line")
+plt.show()
+
+
+8. Import/export data between CSV and Excel formats
+
+import pandas as pd
+
+df = pd.read_csv("data.csv")
+df.to_excel("output.xlsx", index=False)
+# To read Excel:
+df2 = pd.read_excel("output.xlsx")
+print(df2)
+
+
+9. Apply operations on dataset columns using a user-defined function
+
+import pandas as pd
+
+def double_value(x):
+ return x * 2
+df = pd.read_csv("data.csv")
+df["double_marks"] = df["marks"].apply(double_value)
+print(df)
+
+
+10. Replace missing values in a dataset
+
+import pandas as pd
+
+df = pd.read_csv("data.csv")
+df["marks"] = df["marks"].fillna(df["marks"].mean())
+print(df)
+
+
+MODULE 5 – FILE HANDLING & OBJECT-ORIENTED PROGRAMMING
+
+M1. Create a file and write 10 lines of text
+
+with open("sample.txt", "w") as file:
+ for i in range(1, 11):
+ file.write("This is line " + str(i) + "\\n")
+print("File created")
+
+
+M2. Count number of lines and characters in a file
+
+with open("sample.txt", "r") as file:
+ content = file.read()
+print("Lines:", len(content.splitlines()))
+print("Characters:", len(content))
+
+
+M3. Display file name, mode and closed status
+
+file = open("sample.txt", "r")
+print("Name:", file.name)
+print("Mode:", file.mode)
+print("Closed:", file.closed)
+file.close()
+print("Closed after close():", file.closed)
+
+
+M4. Use seek() to move pointer and read from a specific position
+
+with open("sample.txt", "r") as file:
+ file.seek(5)
+ print(file.read())
+
+
+M5. Copy content from one file to another
+
+with open("sample.txt", "r") as source:
+ content = source.read()
+with open("copy.txt", "w") as destination:
+ destination.write(content)
+print("File copied")
+
+
+M6. Search for a word in a file and count occurrences
+
+word = input()
+with open("sample.txt", "r") as file:
+ content = file.read()
+count = content.lower().split().count(word.lower())
+print("Occurrences:", count)
+
+
+M7. Create Student class with attributes and method to display details
+
+class Student:
+ def __init__(self, name, roll_no):
+ self.name = name
+ self.roll_no = roll_no
+ def display(self):
+ print("Name:", self.name)
+ print("Roll No:", self.roll_no)
+name = input()
+roll = input()
+s = Student(name, roll)
+s.display()
+
+
+M8. Create BankAccount class with deposit and withdraw methods
+
+class BankAccount:
+ def __init__(self, balance=0):
+ self.balance = balance
+ def deposit(self, amount):
+ self.balance += amount
+ def withdraw(self, amount):
+ if amount <= self.balance:
+ self.balance -= amount
+ else:
+ print("Insufficient balance")
+account = BankAccount(1000)
+account.deposit(500)
+account.withdraw(200)
+print("Balance:", account.balance)
+
+
+M9. Create Calculator class with add, subtract, multiply and divide methods
+
+class Calculator:
+
+ def add(self, a, b):
+ return a + b
+ def subtract(self, a, b):
+ return a - b
+ def multiply(self, a, b):
+ return a * b
+ def divide(self, a, b):
+ return a / b if b != 0 else "Cannot divide by zero"
+c = Calculator()
+a = float(input())
+b = float(input())
+print("Add:", c.add(a, b))
+print("Subtract:", c.subtract(a, b))
+print("Multiply:", c.multiply(a, b))
+print("Divide:", c.divide(a, b))
+
+
+M10. Create Temperature class to convert Celsius to Fahrenheit
+
+class Temperature:
+ def __init__(self, celsius):
+ self.celsius = celsius
+ def to_fahrenheit(self):
+ return (self.celsius * 9 / 5) + 32
+c = float(input())
+temp = Temperature(c)
+print("Fahrenheit:", temp.to_fahrenheit())
